@@ -845,6 +845,14 @@ script-src 'self' https://cdn.jsdelivr.net
 
 The files the Web Components script loads later from beside itself, such as its copy of pdf.js for an attached PDF, come from the same origin. A site that hosts these files with its own needs no script origin beyond `'self'`.
 
+The chat also styles itself with inline styles and draws the provider logos from `data:` images. A policy such as `default-src 'self'`, or one whose `style-src` and `img-src` leave these out, therefore shows the chat with no layout and no provider logos, so the policy also allows both:
+
+```text
+style-src 'self' 'unsafe-inline'; img-src 'self' data:
+```
+
+A site whose policy already allows inline styles and `data:` images needs nothing more for the chat to look as it does with no policy.
+
 Since 0.1.21, `@tensorpass/aiconnect/local-connection` exports those ports as `LOCAL_PORTS` and the matching sources as `LOCAL_CONNECT_SOURCES`. The module holds no browser code, so `next.config.ts`, a `.mjs` config or a server middleware imports it:
 
 ```ts
