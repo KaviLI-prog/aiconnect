@@ -1,6 +1,6 @@
 # @tensorpass/aiconnect-elements
 
-The AI Connect interface modules as custom elements, for a page without React, such as a WordPress page. One script holds React, the modules and their styles; the page writes `<aiconnect-chat>` or `<aiconnect-search>` where the module goes. An element whose `site-key` holds the site's TensorPass key answers a visitor signed in to nothing with 3 free answers in 24 hours, then invites them to sign in ([free answers](https://github.com/tensorpass/aiconnect#free-answers-need-the-site-key)).
+The AI Connect interface modules as custom elements, for a page without React, such as a WordPress page. One script holds React, the modules and their styles; the page writes `<aiconnect-chat>` or `<aiconnect-search>` where the module goes. An element whose `site-key` holds the site's TensorPass key answers a visitor signed in to nothing with free answers when they are available, then invites them to sign in ([free answers](https://github.com/tensorpass/aiconnect#free-answers-need-the-site-key)).
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
@@ -20,7 +20,7 @@ The `credit` attribute draws the TensorPass credit under the question box, left 
 
 `dist/aiconnect-loader.js`, under 10 KB and about 4 KB with gzip, loads the script only when the visitor reaches for a chat. `dist/aiconnect-callback.js` is the sign in return page's script.
 
-`dist/aiconnect-mcp.js` is the MCP client, which the script loads from its own folder on the first question to a site's MCP server. If you host the script yourself, host this file beside it, of the same release. When that folder is on another host than the page, send the `Access-Control-Allow-Origin` header with it, as jsDelivr does.
+`dist/aiconnect-mcp.js` is the MCP client, which the script loads from its own folder on the first question to a site's MCP server. If you host the script yourself, host this file beside it, of the same release, and for a page that takes attachments also `aiconnect-pdf.js`, `aiconnect-pdf-decoders.js`, `aiconnect-pdf-character-maps.js` and `aiconnect-pcm-worklet.js`. When that folder is on another host than the page, send the `Access-Control-Allow-Origin` header with it, as jsDelivr does.
 
 Docs: https://tensorpass.app/docs/modules/web-components.
 
