@@ -5,6 +5,7 @@ import {
 } from './messages.ts';
 import { builtInApprovalMessages } from './approvalMessages.ts';
 import { builtInWebMessages } from './webAccountMessages.ts';
+  import { builtInConnectMessages } from './connect/connectMessages.ts';
 
 test('in Safari the install step tells a visitor who added the wallet how to allow it on every website', () => {
   for (const messages of Object.values(builtInMessages)) {
@@ -52,6 +53,16 @@ test('the Arabic line after a dictation says the words are being written, not co
   assert.ok(copyCode.includes('نسخ') && codeCopied.includes('نسخ'));
   assert.equal(transcribing, 'جارٍ كتابة كلامك');
   assert.ok(!transcribing.includes('نسخ'), transcribing);
+});
+
+// "الأداة" is a tool, so the line told the visitor to reload after adding a tool
+// instead of the AI Wallet extension they had just installed. Pin the whole
+// sentence so the extension cannot drift back into a tool word by word.
+test('the Arabic line after installing the extension names the extension, not a tool', () => {
+  assert.equal(
+    builtInConnectMessages.ar.afterInstall,
+    'بعد تثبيت إضافة AI Wallet، أعد تحميل هذه الصفحة.',
+  );
 });
 
 test('the install step names the visitor\'s browser, or says their browser for one the wallet does not name', () => {
